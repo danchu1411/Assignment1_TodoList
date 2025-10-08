@@ -1,27 +1,40 @@
 package com.example.assigment1_todolist.classes;
 
 public class Item {
-    private String name;
-    private int imageResId;
+    private String title;
+    private String description;
+    private String deadline;
+    private String priority;
 
-    public Item(String name, int imageResId) {
-        this.name = name;
-        this.imageResId = imageResId;
+    public String getTitle() {
+        return title;
     }
 
-    public String getName() {
-        return name;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public String getDescription() {
+        return description;
     }
 
-    public int getImageResId() {
-        return imageResId;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
-    public void setImageResId(int imageResId) {
-        this.imageResId = imageResId;
+    public String getDeadline() {
+        return deadline;
+    }
+
+    public void setDeadline(String deadline) {
+        this.deadline = deadline;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
     }
 }
