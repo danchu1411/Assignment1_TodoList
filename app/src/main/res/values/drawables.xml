@@ -1,0 +1,4 @@
+<resources>
+    <item name="ic_flag_24" type="drawable">@android:drawable/ic_menu_info_details</item>
+    <item name="ic_clock_16" type="drawable">@android:drawable/ic_lock_idle_alarm</item>
+</resources>

@@ -2,4 +2,21 @@
     <string name="app_name">Assigment1_TodoList</string>
     <string name="item_name">Item Name</string>
     <string name="todo">TODO</string>
+    <string name="done">Xong</string>
+    <string name="edit">Sửa</string>
+    <string name="delete">Xóa</string>
+
+    <string name="cd_mark_done">Đánh dấu hoàn thành</string>
+    <string name="cd_edit_task">Chỉnh sửa công việc</string>
+    <string name="cd_delete_task">Xóa công việc</string>
+    <string name="cd_priority_flag">Mức ưu tiên</string>
+
+    <!-- Nhãn hiển thị -->
+    <string name="priority_low_label">Low</string>
+    <string name="priority_medium_label">Medium</string>
+    <string name="priority_high_label">High</string>
+    <string name="deadline_prefix">Deadline: %1$s</string>
+    <string name="tasks_management_app">Tasks management App</string>
+    <string name="total">Total</string>
+    <string name="_0">0</string>
 </resources>

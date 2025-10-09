@@ -6,4 +6,10 @@
     </style>
 
     <style name="Theme.Assigment1_TodoList" parent="Base.Theme.Assigment1_TodoList" />
+
+    <!-- Large rounded corners for M3 components (e.g., MaterialCardView) -->
+    <style name="ShapeAppearanceOverlay.Material3.Corner.Large">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item> <!-- đổi 12–20dp tùy gu -->
+    </style>
 </resources>
