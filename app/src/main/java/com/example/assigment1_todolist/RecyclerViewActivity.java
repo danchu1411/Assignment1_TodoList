@@ -119,6 +119,7 @@ public class RecyclerViewActivity extends AppCompatActivity implements TaskAdapt
 
     @Override
     public void onDeleteClick(Task task, int position) {
+        // Show confirmation dialog
         new AlertDialog.Builder(this)
                 .setTitle("Delete Task")
                 .setMessage("Are you sure you want to delete this task?")
