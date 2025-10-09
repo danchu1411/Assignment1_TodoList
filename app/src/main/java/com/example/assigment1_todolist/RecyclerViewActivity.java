@@ -1,8 +1,15 @@
 package com.example.assigment1_todolist;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -44,9 +51,70 @@ public class RecyclerViewActivity extends AppCompatActivity implements TaskAdapt
         taskList.add(new Task(5, "Read a book", "Finish chapter 3 of 'Clean Code'.", Priority.LOW, null, false));
     }
 
+    private void showEditDialog(final Task task, final int position) {
+        // Create Builder and Inflate layout
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        LayoutInflater inflater = this.getLayoutInflater();
+        View dialogView = inflater.inflate(R.layout.dialog_edit_task, null);
+        builder.setView(dialogView);
+        builder.setTitle("Edit Task");
+
+        // Set up Views in Dialog
+        final EditText etEditTitle = dialogView.findViewById(R.id.etEditTitle);
+        final EditText etEditDescription = dialogView.findViewById(R.id.etEditDescription);
+        final Spinner spinnerEditPriority = dialogView.findViewById(R.id.spinnerEditPriority);
+
+        // 3. Setup Spinner
+        ArrayAdapter<CharSequence> spinnerAdapter = ArrayAdapter.createFromResource(this,
+                R.array.priority_array, android.R.layout.simple_spinner_item);
+        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerEditPriority.setAdapter(spinnerAdapter);
+
+        // Enter data into Views
+        etEditTitle.setText(task.getTitle());
+        etEditDescription.setText(task.getDescription());
+        // Set spinner to selected priority
+        if (task.getPriority() != null) {
+            int spinnerPosition = spinnerAdapter.getPosition(task.getPriority().name());
+            spinnerEditPriority.setSelection(spinnerPosition);
+        }
+
+        // Setup Buttons
+        builder.setPositiveButton("Save", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                // Set new values for title, description, and priority
+                String newTitle = etEditTitle.getText().toString();
+                String newDescription = etEditDescription.getText().toString();
+                String newPriorityString = spinnerEditPriority.getSelectedItem().toString();
+                Priority newPriority = Priority.valueOf(newPriorityString);
+
+                // Update task with new values
+                task.setTitle(newTitle);
+                task.setDescription(newDescription);
+                task.setPriority(newPriority);
+
+                // Notify adapter that data has changed
+                adapter.notifyItemChanged(position);
+                Toast.makeText(RecyclerViewActivity.this, "Task updated!", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.dismiss(); // Close dialog
+            }
+        });
+
+        // Show Dialog
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+
     @Override
-    public void onEditClick(Task task) {
-        Toast.makeText(this, "Editing task: " + task.getTitle(), Toast.LENGTH_SHORT).show();
+    public void onEditClick(Task task, int position) {
+        showEditDialog(task, position);
     }
 
     @Override

@@ -25,7 +25,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.ViewHolder> {
 
     public interface OnItemClickListener {
         void onDeleteClick(Task task, int position);
-        void onEditClick(Task task);
+        void onEditClick(Task task, int position);
         void onCompleteChanged(Task task, boolean isCompleted);
     }
 
