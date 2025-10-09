@@ -21,4 +21,11 @@
     <string name="_0">0</string>
     <string name="description">Description</string>
     <string name="priority">Priority</string>
+    <string name="title">Title</string>
+
+    <string-array name="priority_array">
+        <item>HIGH</item>
+        <item>MEDIUM</item>
+        <item>LOW</item>
+    </string-array>
 </resources>
