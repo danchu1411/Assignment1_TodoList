@@ -17,6 +17,7 @@
     <string name="add_task">Thêm công việc mới</string>
     <string name="priority">Ưu tiên</string>
     <string name="deadline">Deadline</string>
+    <string name="todo">TODO</string>
 
     <string-array name="priority_array">
         <item>Cao</item>

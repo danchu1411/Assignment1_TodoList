@@ -1,7 +1,6 @@
 package com.example.assigment1_todolist;
 
 import com.google.android.material.datepicker.MaterialDatePicker;
-import android.content.DialogInterface;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -35,9 +34,7 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
     private RecyclerView recyclerView;
     private TaskAdapter adapter;
 
-    // The master list containing ALL tasks
     private List<Task> fullTaskList;
-    // The list containing only the tasks to be displayed after filtering
     private List<Task> displayedTaskList;
 
     private TextInputEditText etSearch;
@@ -50,20 +47,16 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // 1. Find and reference all the Views
+        //Find and reference all the Views
         initViews();
-
-        // 2. Load sample data
+        //Load sample data
         loadTasks();
-
-        // 3. Initialize the Adapter with the list USED FOR DISPLAY
+        // Initialize the Adapter with the list USED FOR DISPLAY
         adapter = new TaskAdapter(displayedTaskList, this);
         recyclerView.setAdapter(adapter);
-
-        // 4. Set up all the event listeners
+        // Set up all the event listeners
         setupListeners();
-
-        // 5. Update the counters for the first time
+        // Update the counters for the first time
         updateTaskCounters();
     }
 
@@ -128,7 +121,7 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
         });
     }
 
-    // The main filtering function, the heart of the display logic
+    // Filtering function
     private void filterTasks() {
         String searchQuery = etSearch.getText().toString().toLowerCase().trim();
         int selectedTabPosition = tabPriority.getSelectedTabPosition();
@@ -153,7 +146,6 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
                 displayedTaskList.add(task);
             }
         }
-        // Notify the adapter that the data set has changed completely
         adapter.notifyDataSetChanged();
     }
 
@@ -222,7 +214,7 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
         dialog.show();
     }
 
-    // Update the "x completed / y incomplete" counters
+    // Update the counters
     private void updateTaskCounters() {
         int completedCount = 0;
         for (Task task : fullTaskList) {
@@ -233,9 +225,6 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
         int incompleteCount = fullTaskList.size() - completedCount;
         tvCounters.setText(String.format(Locale.getDefault(), "%d completed / %d incomplete", completedCount, incompleteCount));
     }
-
-
-    // --- Overridden methods from the Adapter's Interface ---
 
     @Override
     public void onEditClick(Task task, int position) {

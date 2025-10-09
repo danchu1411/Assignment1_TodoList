@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context=".ui.">
+    tools:context=".MainActivity">
 
     <!-- App bar -->
     <com.google.android.material.appbar.AppBarLayout
@@ -22,7 +22,7 @@
             style="@style/Widget.Material3.Toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:title="@string/title_my_todo_list"
+            app:title="@string/title_my_todo_list"
             app:titleCentered="true"/>
 
         <!-- Search + Filter row -->
@@ -38,10 +38,10 @@
                 android:id="@+id/tilSearch"
                 style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
                 app:startIconDrawable="@drawable/ic_search_24"
                 app:boxBackgroundMode="filled"
-                app:hintEnabled="true"
+                app:hintEnabled="false"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/btnFilter"
                 app:layout_constraintTop_toTopOf="parent"
@@ -50,20 +50,21 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etSearch"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:hint="@string/search_tasks"
                     android:imeOptions="actionSearch"
                     android:inputType="text"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Nút filter tròn giống mock -->
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/btnFilter"
-                style="@style/Widget.Material3.FloatingActionButton.Small"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@string/todo"
                 app:srcCompat="@drawable/ic_filter_list_24"
                 app:tint="@android:color/white"
+                app:layout_constraintStart_toEndOf="@id/tilSearch"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/tilSearch"
                 app:layout_constraintBottom_toBottomOf="@id/tilSearch" />
@@ -92,10 +93,22 @@
             app:tabIndicatorAnimationMode="elastic"
             app:tabMode="scrollable">
 
-            <com.google.android.material.tabs.TabItem android:text="@string/tab_all"/>
-            <com.google.android.material.tabs.TabItem android:text="@string/priority_high_label"/>
-            <com.google.android.material.tabs.TabItem android:text="@string/priority_medium_label"/>
-            <com.google.android.material.tabs.TabItem android:text="@string/priority_low_label"/>
+            <com.google.android.material.tabs.TabItem
+                android:text="@string/tab_all"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"/>
+            <com.google.android.material.tabs.TabItem
+                android:text="@string/priority_high_label"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"/>
+            <com.google.android.material.tabs.TabItem
+                android:text="@string/priority_medium_label"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"/>
+            <com.google.android.material.tabs.TabItem
+                android:text="@string/priority_low_label"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"/>
         </com.google.android.material.tabs.TabLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -117,7 +130,7 @@
             android:paddingBottom="96dp"
             android:scrollbars="vertical"
             tools:itemCount="6"
-            tools:listitem="@layout/item_task_card"/>
+            tools:listitem="@layout/item_layout"/>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <!-- Empty state overlay -->
@@ -134,6 +147,7 @@
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:alpha="0.65"
+            android:contentDescription="@string/todo"
             android:src="@drawable/ic_inbox_24" />
 
         <TextView
@@ -158,10 +172,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
+        android:layout_gravity="bottom|end"
         android:contentDescription="@string/add_task"
         app:srcCompat="@drawable/ic_add_24"
-        app:tint="@android:color/white"
-        app:layout_anchor="@id/root"
-        app:layout_anchorGravity="bottom|end"/>
+        app:tint="@android:color/white" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
