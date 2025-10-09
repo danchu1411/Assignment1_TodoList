@@ -72,7 +72,6 @@
                 app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- BODY: Checkbox, Title, Description, Deadline -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -87,7 +86,7 @@
                 android:id="@+id/cbComplete"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:visibility="visible" /> <!-- Hiển thị checkbox để người dùng tương tác -->
+                android:visibility="visible" />
 
             <LinearLayout
                 android:id="@+id/column"

@@ -1,31 +1,27 @@
 <resources>
-    <string name="app_name">Assigment!_TodoList</string>
-    <string name="item_name">Item Name</string>
-    <string name="todo">TODO</string>
-    <string name="done">Done</string>
-    <string name="edit">Edit</string>
-    <string name="delete">Delete</string>
+    <string name="app_name">Assigment1_TodoList</string>
 
-    <string name="cd_mark_done">Đánh dấu hoàn thành</string>
-    <string name="cd_edit_task">Chỉnh sửa công việc</string>
-    <string name="cd_delete_task">Xóa công việc</string>
-    <string name="cd_priority_flag">Mức ưu tiên</string>
+    <string name="title_my_todo_list">Danh sách việc cần làm</string>
 
-    <!-- Nhãn hiển thị -->
-    <string name="priority_low_label">Low</string>
-    <string name="priority_medium_label">Medium</string>
-    <string name="priority_high_label">High</string>
-    <string name="deadline_prefix">Deadline: %1$s</string>
-    <string name="tasks_management_app">Tasks management App</string>
-    <string name="total">Total</string>
-    <string name="_0">0</string>
-    <string name="description">Description</string>
-    <string name="priority">Priority</string>
-    <string name="title">Title</string>
+    <string name="search_tasks">Tìm kiếm công việc…</string>
+    <string name="delete">Xoá</string>
+    <string name="tab_all">Tất cả</string>
+    <string name="priority_high_label">Cao</string>
+    <string name="priority_medium_label">Trung bình</string>
+    <string name="priority_low_label">Thấp</string>
+    <string name="title">Tiêu đề</string>
+    <string name="edit">edit</string>
+    <string name="empty_tasks_title">Hộp thư của bạn trống</string>
+    <string name="empty_tasks_subtitle">Thêm công việc mới để bắt đầu!</string>
+    <string name="description">Mô tả</string>
+    <string name="add_task">Thêm công việc mới</string>
+    <string name="priority">Ưu tiên</string>
+    <string name="deadline">Deadline</string>
 
     <string-array name="priority_array">
-        <item>HIGH</item>
-        <item>MEDIUM</item>
-        <item>LOW</item>
+        <item>Cao</item>
+        <item>Trung bình</item>
+        <item>Thấp</item>
     </string-array>
+
 </resources>

@@ -1,5 +1,6 @@
 package com.example.assigment1_todolist;
 
+import com.google.android.material.datepicker.MaterialDatePicker;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.text.Editable;
@@ -24,14 +25,19 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.textfield.TextInputEditText;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.TimeZone;
 
 public class MainActivity extends AppCompatActivity implements TaskAdapter.OnItemClickListener {
     private RecyclerView recyclerView;
     private TaskAdapter adapter;
 
+    // The master list containing ALL tasks
     private List<Task> fullTaskList;
+    // The list containing only the tasks to be displayed after filtering
     private List<Task> displayedTaskList;
 
     private TextInputEditText etSearch;
@@ -44,13 +50,20 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // 1. Find and reference all the Views
         initViews();
+
+        // 2. Load sample data
         loadTasks();
 
+        // 3. Initialize the Adapter with the list USED FOR DISPLAY
         adapter = new TaskAdapter(displayedTaskList, this);
         recyclerView.setAdapter(adapter);
 
+        // 4. Set up all the event listeners
         setupListeners();
+
+        // 5. Update the counters for the first time
         updateTaskCounters();
     }
 
@@ -67,22 +80,28 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
         fullTaskList = new ArrayList<>();
         displayedTaskList = new ArrayList<>();
 
-        fullTaskList.add(new Task(1, "Submit Android Assignment", "...", Priority.HIGH, "...", false));
-        fullTaskList.add(new Task(2, "Buy Groceries", "...", Priority.MEDIUM, "...", false));
+        // Add sample data to the master list
+        fullTaskList.add(new Task(1, "Submit Android Assignment", "...", Priority.HIGH, "2024-08-20", false));
+        fullTaskList.add(new Task(2, "Buy Groceries", "...", Priority.MEDIUM, "2024-08-18", false));
         fullTaskList.add(new Task(3, "Call the doctor", "...", Priority.MEDIUM, null, true));
-        fullTaskList.add(new Task(4, "Water the plants", null, Priority.LOW, "...", false));
+        fullTaskList.add(new Task(4, "Water the plants", null, Priority.LOW, "2024-08-19", false));
         fullTaskList.add(new Task(5, "Read a book", "...", Priority.LOW, null, false));
 
+        // Initially, the displayed list contains all tasks
         displayedTaskList.addAll(fullTaskList);
     }
 
     private void setupListeners() {
+        // Attach the listener from the Activity to the Adapter
         adapter.setOnClickListener(this);
 
+        // Event for the add new task button
         fabAdd.setOnClickListener(v -> {
             Toast.makeText(this, "Add new task clicked!", Toast.LENGTH_SHORT).show();
+            // Future: Open a dialog/activity to add a new task
         });
 
+        // Event for tab selection
         tabPriority.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
@@ -94,6 +113,7 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
             public void onTabReselected(TabLayout.Tab tab) {}
         });
 
+        // Event when the user types in the search box
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -108,6 +128,7 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
         });
     }
 
+    // The main filtering function, the heart of the display logic
     private void filterTasks() {
         String searchQuery = etSearch.getText().toString().toLowerCase().trim();
         int selectedTabPosition = tabPriority.getSelectedTabPosition();
@@ -132,9 +153,11 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
                 displayedTaskList.add(task);
             }
         }
+        // Notify the adapter that the data set has changed completely
         adapter.notifyDataSetChanged();
     }
 
+    // Show a dialog to edit a task
     private void showEditDialog(final Task task, final int position) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         LayoutInflater inflater = this.getLayoutInflater();
@@ -144,6 +167,7 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
         final EditText etEditTitle = dialogView.findViewById(R.id.etEditTitle);
         final EditText etEditDescription = dialogView.findViewById(R.id.etEditDescription);
         final Spinner spinnerEditPriority = dialogView.findViewById(R.id.spinnerEditPriority);
+        final EditText etEditDeadline = dialogView.findViewById(R.id.etEditDeadline);
 
         ArrayAdapter<CharSequence> spinnerAdapter = ArrayAdapter.createFromResource(this,
                 R.array.priority_array, android.R.layout.simple_spinner_item);
@@ -155,26 +179,50 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
         if (task.getPriority() != null) {
             spinnerEditPriority.setSelection(spinnerAdapter.getPosition(task.getPriority().name()));
         }
+        etEditDeadline.setText(task.getDeadline());
 
+        // Click event for the Deadline EditText to open the date picker
+        etEditDeadline.setOnClickListener(v -> {
+            MaterialDatePicker.Builder<Long> datePickerBuilder = MaterialDatePicker.Builder.datePicker();
+            datePickerBuilder.setTitleText("Select a deadline");
+            datePickerBuilder.setSelection(MaterialDatePicker.todayInUtcMilliseconds());
+            final MaterialDatePicker<Long> datePicker = datePickerBuilder.build();
+
+            datePicker.addOnPositiveButtonClickListener(selection -> {
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+                sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+                String formattedDate = sdf.format(selection);
+                etEditDeadline.setText(formattedDate);
+            });
+
+            datePicker.show(getSupportFragmentManager(), "DATE_PICKER");
+        });
+
+        // "Save" button for the Dialog
         builder.setPositiveButton("Save", (dialog, which) -> {
             String newTitle = etEditTitle.getText().toString();
             String newDescription = etEditDescription.getText().toString();
             Priority newPriority = Priority.valueOf(spinnerEditPriority.getSelectedItem().toString());
+            String newDeadline = etEditDeadline.getText().toString();
 
             task.setTitle(newTitle);
             task.setDescription(newDescription);
             task.setPriority(newPriority);
+            task.setDeadline(newDeadline);
 
-            filterTasks(); // Cải thiện: Lọc lại danh sách sau khi sửa
+            // Re-filter the list to ensure correct display after editing
+            filterTasks();
             Toast.makeText(MainActivity.this, "Task updated!", Toast.LENGTH_SHORT).show();
         });
 
+        // "Cancel" button for the Dialog
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
 
         AlertDialog dialog = builder.create();
         dialog.show();
     }
 
+    // Update the "x completed / y incomplete" counters
     private void updateTaskCounters() {
         int completedCount = 0;
         for (Task task : fullTaskList) {
@@ -183,12 +231,15 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
             }
         }
         int incompleteCount = fullTaskList.size() - completedCount;
-        tvCounters.setText(String.format("%d completed / %d incomplete", completedCount, incompleteCount));
+        tvCounters.setText(String.format(Locale.getDefault(), "%d completed / %d incomplete", completedCount, incompleteCount));
     }
+
+
+    // --- Overridden methods from the Adapter's Interface ---
 
     @Override
     public void onEditClick(Task task, int position) {
-        // Cần tìm vị trí gốc trong displayedTaskList để truyền vào dialog
+        // Find the exact position of the task in the currently displayed list
         int displayedPosition = displayedTaskList.indexOf(task);
         if (displayedPosition != -1) {
             showEditDialog(task, displayedPosition);
@@ -204,9 +255,12 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
                     int displayedPosition = displayedTaskList.indexOf(task);
                     if (displayedPosition != -1) {
                         displayedTaskList.remove(displayedPosition);
+                        // Notify the adapter to remove the item at a specific position
                         adapter.notifyItemRemoved(displayedPosition);
                     }
+                    // Always remove from the master list
                     fullTaskList.remove(task);
+
                     updateTaskCounters();
                     Toast.makeText(this, "Task deleted!", Toast.LENGTH_SHORT).show();
                 })
@@ -216,9 +270,12 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnIte
 
     @Override
     public void onCompleteChanged(Task task, boolean isCompleted) {
+        // Update the state of the task object
         task.setCompleted(isCompleted);
+        // Update the counters
         updateTaskCounters();
+
         String status = isCompleted ? "completed" : "marked as not complete";
-        Toast.makeText(this, task.getTitle() + " " + status, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Task " + task.getTitle() + " " + status, Toast.LENGTH_SHORT).show();
     }
 }
