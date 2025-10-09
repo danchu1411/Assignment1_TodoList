@@ -8,14 +8,14 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.assigment1_todolist.classes.Item;
-import com.example.assigment1_todolist.classes.ItemAdapter;
+import com.example.assigment1_todolist.classes.TaskAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class RecyclerViewActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
-    private ItemAdapter adapter;
+    private TaskAdapter adapter;
     private List<Item> itemList;
 
     @Override
@@ -30,7 +30,7 @@ public class RecyclerViewActivity extends AppCompatActivity {
         itemList.add(new Item("Item 2", R.mipmap.ic_launcher));
         itemList.add(new Item("Item 3", R.mipmap.ic_launcher));
 
-        adapter = new ItemAdapter(itemList);
+        adapter = new TaskAdapter(itemList);
         recyclerView.setAdapter(adapter);
         // Set click listener for items
         adapter.setOnClickListener(position ->  {

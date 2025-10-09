@@ -1,11 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="priority_low">#4CAF50</color>      <!-- green 500 -->
-    <color name="priority_medium">#FFA000</color>   <!-- amber 700 -->
-    <color name="priority_high">#E53935</color>     <!-- red 600 -->
-    <color name="on_priority">#FFFFFF</color>       <!-- icon/text trên header -->
-    <color name="deadline_red">#D32F2F</color>      <!-- màu deadline -->
-    <color name="card_stroke">#1F000000</color>     <!-- stroke 12% đen -->
+        <!-- Các màu mặc định -->
+        <color name="purple_200">#FFBB86FC</color>
+        <color name="purple_500">#FF6200EE</color>
+        <color name="purple_700">#FF3700B3</color>
+        <color name="teal_200">#FF03DAC5</color>
+        <color name="teal_700">#FF018786</color>
+        <color name="black">#FF000000</color>
+        <color name="white">#FFFFFFFF</color>
+
+        <!--
+        ================================================
+        == MÀU SẮC CHO CÁC MỨC ĐỘ ƯU TIÊN (PRIORITY) ==
+        ================================================
+        -->
+
+        <!-- Priority: HIGH (Cao)-->
+        <color name="priority_high_container">#FFEADD</color> <!-- Màu nền header -->
+        <color name="on_priority_high_container">#3F0000</color> <!-- Màu chữ/icon trên nền đó -->
+
+        <!-- Priority: MEDIUM (Trung bình) -->
+        <color name="priority_medium_container">#D3E5FF</color> <!-- Màu nền header -->
+        <color name="on_priority_medium_container">#001D36</color> <!-- Màu chữ/icon trên nền đó -->
+
+        <!-- Priority: LOW (Thấp)-->
+        <color name="priority_low_container">#D9E7D8</color> <!-- Màu nền header -->
+        <color name="on_priority_low_container">#131F15</color> <!-- Màu chữ/icon trên nền đó -->
+
+        <!-- Màu chữ/icon chung cho các header -->
+        <color name="on_priority">#1F1F1F</color>
 </resources>
