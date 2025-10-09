@@ -119,9 +119,18 @@ public class RecyclerViewActivity extends AppCompatActivity implements TaskAdapt
 
     @Override
     public void onDeleteClick(Task task, int position) {
-        taskList.remove(position);
-        adapter.notifyItemRemoved(position);
-        Toast.makeText(this, "Deleted: " + task.getTitle(), Toast.LENGTH_SHORT).show();
+        new AlertDialog.Builder(this)
+                .setTitle("Delete Task")
+                .setMessage("Are you sure you want to delete this task?")
+                .setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        taskList.remove(position);
+                        adapter.notifyItemRemoved(position);
+                        Toast.makeText(RecyclerViewActivity.this, "Task deleted!", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Cancel", null);
     }
 
     @Override
