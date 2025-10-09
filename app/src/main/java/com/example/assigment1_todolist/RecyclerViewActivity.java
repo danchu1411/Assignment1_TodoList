@@ -43,4 +43,23 @@ public class RecyclerViewActivity extends AppCompatActivity implements TaskAdapt
         taskList.add(new Task(4, "Water the plants", null, Priority.LOW, "2024-08-11", false));
         taskList.add(new Task(5, "Read a book", "Finish chapter 3 of 'Clean Code'.", Priority.LOW, null, false));
     }
+
+    @Override
+    public void onEditClick(Task task) {
+        Toast.makeText(this, "Editing task: " + task.getTitle(), Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public void onDeleteClick(Task task, int position) {
+        taskList.remove(position);
+        adapter.notifyItemRemoved(position);
+        Toast.makeText(this, "Deleted: " + task.getTitle(), Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public void onCompleteChanged(Task task, boolean isCompleted) {
+        task.setCompleted(isCompleted);
+        String status = isCompleted ? "completed" : "marked as not complete";
+        Toast.makeText(this, task.getTitle() + " " + status, Toast.LENGTH_SHORT).show();
+    }
 }
