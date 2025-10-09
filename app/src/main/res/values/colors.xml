@@ -9,12 +9,6 @@
         <color name="black">#FF000000</color>
         <color name="white">#FFFFFFFF</color>
 
-        <!--
-        ================================================
-        == MÀU SẮC CHO CÁC MỨC ĐỘ ƯU TIÊN (PRIORITY) ==
-        ================================================
-        -->
-
         <!-- Priority: HIGH (Cao)-->
         <color name="priority_high_container">#FFEADD</color> <!-- Màu nền header -->
         <color name="on_priority_high_container">#3F0000</color> <!-- Màu chữ/icon trên nền đó -->
